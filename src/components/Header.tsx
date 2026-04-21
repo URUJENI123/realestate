@@ -5,11 +5,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   SafeAreaView,
-  Platform,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { COLORS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { colors as COLORS, spacing as SPACING } from '../constants/theme';
 
 interface HeaderProps {
   title: string;
@@ -48,7 +47,7 @@ export default function Header({
         >
           {showBack || leftIcon ? (
             <MaterialIcons
-              name={showBack ? 'arrow-back' : (leftIcon || 'home')}
+              name={showBack ? 'arrow-back' : (leftIcon || 'home') as any}
               size={24}
               color={COLORS.text}
             />
@@ -65,7 +64,7 @@ export default function Header({
           disabled={!rightIcon}
         >
           {rightIcon ? (
-            <MaterialIcons name={rightIcon} size={24} color={COLORS.text} />
+            <MaterialIcons name={rightIcon as any} size={24} color={COLORS.text} />
           ) : (
             <View style={styles.placeholder} />
           )}
@@ -77,14 +76,14 @@ export default function Header({
 
 const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
   },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: SPACING,
-    paddingVertical: SPACING,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.md,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
   },
@@ -107,7 +106,7 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: TYPOGRAPHY.heading2.fontSize,
+    fontSize: 20,
     fontWeight: '600',
     color: COLORS.text,
   },

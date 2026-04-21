@@ -47,7 +47,7 @@ const Button: React.FC<ButtonProps> = ({
       ...(fullWidth && { flex: 1 }),
     };
 
-    const variantStyles: ViewStyle = {
+    const variantStyles: { [key: string]: ViewStyle } = {
       primary: {
         backgroundColor: COLORS.primary,
         borderWidth: 0,
@@ -67,7 +67,7 @@ const Button: React.FC<ButtonProps> = ({
       },
     };
 
-    const sizeStyles: ViewStyle = {
+    const sizeStyles: { [key: string]: ViewStyle } = {
       sm: {
         paddingVertical: SPACING.sm,
         minHeight: 36,
@@ -91,7 +91,7 @@ const Button: React.FC<ButtonProps> = ({
       textAlign: 'center',
     };
 
-    const sizeStyles: TextStyle = {
+    const sizeStyles: { [key: string]: TextStyle } = {
       sm: {
         fontSize: 14,
       },
@@ -103,7 +103,7 @@ const Button: React.FC<ButtonProps> = ({
       },
     };
 
-    const variantStyles: TextStyle = {
+    const variantStyles: { [key: string]: TextStyle } = {
       primary: {
         color: 'white',
       },
@@ -156,5 +156,6 @@ const styles = StyleSheet.create({
   },
 });
 
+export { Button };
 export default Button;
 

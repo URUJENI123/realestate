@@ -7,7 +7,7 @@ import {
   ViewStyle,
   TextInputProps,
 } from 'react-native';
-import { COLORS, FONTS } from '../constants/theme';
+import { colors as COLORS, FONTS } from '../constants/theme';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -43,7 +43,7 @@ export const Input: React.FC<InputProps> = ({
             styles.input,
             icon && styles.inputWithIcon,
           ]}
-          placeholderTextColor={COLORS.textLight}
+          placeholderTextColor={COLORS.textSecondary}
         />
       </View>
       {error && (
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: FONTS.bold,
     fontSize: 14,
-    color: COLORS.dark,
+    color: COLORS.text,
     marginBottom: 8,
   },
   inputContainer: {
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
   },
   inputContainerError: {
     borderColor: '#E74C3C',
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     fontSize: 16,
-    color: COLORS.dark,
+    color: COLORS.text,
     fontFamily: FONTS.regular,
   },
   inputWithIcon: {

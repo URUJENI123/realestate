@@ -9,45 +9,64 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS } from '../constants/theme';
+import { colors as COLORS, spacing as SPACING, typography as TYPOGRAPHY, radii as BORDER_RADIUS } from '../constants/theme';
 
-interface BrandKitScreenProps {
-  navigation: any;
-}
+interface BrandKitScreenProps {}
 
 const COLOR_OPTIONS = [
-  { id: '1', name: 'Purple', color: COLORS.purple },
-  { id: '2', name: 'Gold', color: COLORS.gold },
-  { id: '3', name: 'Beige', color: COLORS.beige },
-  { id: '4', name: 'Black', color: COLORS.black },
-  { id: '5', name: 'White', color: COLORS.white },
-  { id: '6', name: 'Gray', color: COLORS.darkGray },
+  { id: '1', name: 'Purple', color: COLORS.primary },
+  { id: '2', name: 'Gold', color: '#D4AF37' },
+  { id: '3', name: 'Beige', color: '#F5F5DC' },
+  { id: '4', name: 'Black', color: COLORS.text },
+  { id: '5', name: 'White', color: COLORS.background },
+  { id: '6', name: 'Gray', color: COLORS.textSecondary },
 ];
 
-export default function BrandKitScreen({ navigation }: BrandKitScreenProps) {
+const BrandKitScreen = () => {
   const [brandName, setBrandName] = useState('My Brand');
-  const [selectedColor, setSelectedColor] = useState(COLORS.purple);
-  const [accentColor, setAccentColor] = useState(COLORS.gold);
+  const [selectedColor, setSelectedColor] = useState('#8B5A8E');
+
+  const [accentColor, setAccentColor] = useState('#D4AF37');
   const [logoText, setLogoText] = useState('MB');
+
+  const renderColorOption = (option: typeof COLOR_OPTIONS[0]) => (
+    <TouchableOpacity
+      key={option.id}
+      onPress={() => setSelectedColor(option.color)}
+      style={styles.colorOption}
+    >
+      <View
+        style={[
+          styles.colorBadge,
+          { backgroundColor: option.color },
+          selectedColor === option.color && styles.colorBadgeActive,
+        ]}
+      >
+        {selectedColor === option.color && (
+          <MaterialIcons name="check" size={20} color={COLORS.background} />
+        )}
+      </View>
+      <Text style={styles.colorName}>{option.name}</Text>
+    </TouchableOpacity>
+  );
 
   return (
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <MaterialIcons name="close" size={24} color={COLORS.purple} />
+        <TouchableOpacity>
+          <MaterialIcons name="close" size={24} color={COLORS.primary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Brand Kit</Text>
         <TouchableOpacity>
-          <MaterialIcons name="check" size={24} color={COLORS.gold} />
+          <MaterialIcons name="check" size={24} color="#D4AF37" />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Brand Preview */}
         <View style={styles.previewSection}>
-          <Text 
-={styles.sectionTitle}>Brand Preview</Text>
+          <Text style={styles.sectionTitle}>Brand Preview</Text>
           <LinearGradient
             colors={[selectedColor, accentColor]}
             start={{ x: 0, y: 0 }}
@@ -63,63 +82,37 @@ export default function BrandKitScreen({ navigation }: BrandKitScreenProps) {
           </LinearGradient>
         </View>
 
-        {/* Brand Name */}
+        {/* Form Sections */}
         <View style={styles.formSection}>
           <Text style={styles.sectionTitle}>Brand Name</Text>
-          <View style={styles.inputWrapper}>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your brand name"
-              placeholderTextColor={COLORS.textLight}
-              value={brandName}
-              onChangeText={setBrandName}
-            />
-          </View>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your brand name"
+            placeholderTextColor={COLORS.textSecondary}
+            value={brandName}
+            onChangeText={setBrandName}
+          />
         </View>
 
-        {/* Logo Initials */}
         <View style={styles.formSection}>
           <Text style={styles.sectionTitle}>Logo Initials</Text>
-          <View style={styles.inputWrapper}>
-            <TextInput
-              style={styles.input}
-              placeholder="e.g., MB"
-              placeholderTextColor={COLORS.textLight}
-              value={logoText}
-              onChangeText={setLogoText}
-              maxLength={3}
-            />
-          </View>
+          <TextInput
+            style={styles.input}
+            placeholder="e.g., MB"
+            placeholderTextColor={COLORS.textSecondary}
+            value={logoText}
+            onChangeText={setLogoText}
+            maxLength={3}
+          />
         </View>
 
-        {/* Primary Color */}
         <View style={styles.formSection}>
           <Text style={styles.sectionTitle}>Primary Color</Text>
           <View style={styles.colorGrid}>
-            {COLOR_OPTIONS.map((option) => (
-              <TouchableOpacity
-                key={option.id}
-                onPress={() => setSelectedColor(option.color)}
-                style={styles.colorOption}
-              >
-                <View
-                  style={[
-                    styles.colorBadge,
-                    { backgroundColor: option.color },
-                    selectedColor === option.color && styles.colorBadgeActive,
-                  ]}
-                >
-                  {selectedColor === option.color && (
-                    <MaterialIcons name="check" size={20} color={COLORS.white} />
-                  )}
-                </View>
-                <Text style={styles.colorName}>{option.name}</Text>
-              </TouchableOpacity>
-            ))}
+            {COLOR_OPTIONS.map(renderColorOption)}
           </View>
         </View>
 
-        {/* Accent Color */}
         <View style={styles.formSection}>
           <Text style={styles.sectionTitle}>Accent Color</Text>
           <View style={styles.colorGrid}>
@@ -137,7 +130,7 @@ export default function BrandKitScreen({ navigation }: BrandKitScreenProps) {
                   ]}
                 >
                   {accentColor === option.color && (
-                    <MaterialIcons name="check" size={20} color={COLORS.white} />
+                    <MaterialIcons name="check" size={20} color={COLORS.background} />
                   )}
                 </View>
                 <Text style={styles.colorName}>{option.name}</Text>
@@ -146,95 +139,62 @@ export default function BrandKitScreen({ navigation }: BrandKitScreenProps) {
           </View>
         </View>
 
-        {/* Font Selection */}
+        {/* Font & Social placeholders */}
         <View style={styles.formSection}>
           <Text style={styles.sectionTitle}>Font Style</Text>
-          <View style={styles.fontOptions}>
-            {['Modern', 'Classic', 'Bold', 'Elegant'].map((font, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.fontOption}
-              >
-                <Text style={[styles.fontOptionText, { fontWeight: index === 0 ? '700' : '400' }]}>
-                  {font}
-                </Text>
-              </TouchableOpacity>
-            ))}
+          <View style={styles.placeholderRow}>
+            <Text style={styles.placeholderText}>Modern</Text>
+            <Text style={styles.placeholderText}>Classic</Text>
           </View>
         </View>
 
-        {/* Social Media Links */}
         <View style={styles.formSection}>
-          <Text style={styles.sectionTitle}>Social Media Links</Text>
-          <View style={styles.socialInputGroup}>
-            <View style={styles.socialInputWrapper}>
-              <MaterialIcons name="language" size={20} color={COLORS.purple} style={styles.socialIcon} />
-              <TextInput
-                style={styles.socialInput}
-                placeholder="Website URL"
-                placeholderTextColor={COLORS.textLight}
-              />
-            </View>
-            <View style={styles.socialInputWrapper}>
-              <Text style={styles.socialLabel}>f</Text>
-              <TextInput
-                style={styles.socialInput}
-                placeholder="Facebook URL"
-                placeholderTextColor={COLORS.textLight}
-              />
-            </View>
-            <View style={styles.socialInputWrapper}>
-              <Text style={styles.socialLabel}>@</Text>
-              <TextInput
-                style={styles.socialInput}
-                placeholder="Instagram Handle"
-                placeholderTextColor={COLORS.textLight}
-              />
-            </View>
+          <Text style={styles.sectionTitle}>Social Links</Text>
+          <View style={styles.placeholderRow}>
+            <Text style={styles.placeholderText}>Website</Text>
+            <Text style={styles.placeholderText}>Facebook</Text>
+            <Text style={styles.placeholderText}>Instagram</Text>
           </View>
         </View>
       </ScrollView>
 
       {/* Action Buttons */}
       <View style={styles.actionContainer}>
-        <TouchableOpacity
-          style={[styles.button, styles.secondaryButton]}
-          onPress={() => navigation.goBack()}
-        >
+        <TouchableOpacity style={[styles.button, styles.secondaryButton]}>
           <Text style={styles.secondaryButtonText}>Cancel</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.button, styles.primaryButton]}>
-          <Text style={styles.primaryButtonText}>Save Changes</Text>
+          <Text style={styles.primaryButtonText}>Save Brand Kit</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.lightGray,
+    backgroundColor: COLORS.background,
   },
   header: {
-    backgroundColor: COLORS.white,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
+    backgroundColor: COLORS.surface,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
-    marginTop: SPACING.lg,
   },
   headerTitle: {
     ...TYPOGRAPHY.h3,
     color: COLORS.text,
-    fontWeight: '600',
+    fontWeight: '600' as const,
   },
   content: {
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.lg,
+    flex: 1,
   },
   previewSection: {
     marginBottom: SPACING.xl,
@@ -243,14 +203,13 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.h4,
     color: COLORS.text,
     marginBottom: SPACING.md,
-    fontWeight: '600',
+    fontWeight: '600' as const,
   },
   brandPreview: {
     height: 200,
     borderRadius: BORDER_RADIUS.lg,
     justifyContent: 'center',
     alignItems: 'center',
-    overflow: 'hidden',
   },
   logoContainer: {
     alignItems: 'center',
@@ -265,27 +224,25 @@ const styles = StyleSheet.create({
   },
   logoText: {
     ...TYPOGRAPHY.h1,
-    color: COLORS.white,
-    fontWeight: '700',
+    color: COLORS.background,
+    fontWeight: '700' as const,
   },
   brandPreviewName: {
     ...TYPOGRAPHY.h2,
-    color: COLORS.white,
-    fontWeight: '700',
+    color: COLORS.background,
+    fontWeight: '700' as const,
   },
   formSection: {
     marginBottom: SPACING.lg,
   },
-  inputWrapper: {
-    backgroundColor: COLORS.white,
+  input: {
+    backgroundColor: COLORS.surface,
     borderRadius: BORDER_RADIUS.lg,
     paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-  },
-  input: {
-    paddingVertical: SPACING.md,
-    ...TYPOGRAPHY.body,
+    ...TYPOGRAPHY.bodyLarge,
     color: COLORS.text,
   },
   colorGrid: {
@@ -313,52 +270,23 @@ const styles = StyleSheet.create({
     borderWidth: 3,
   },
   colorName: {
-    ...TYPOGRAPHY.caption,
+    ...TYPOGRAPHY.labelMedium,
     color: COLORS.text,
+    textAlign: 'center',
   },
-  fontOptions: {
+  placeholderRow: {
     flexDirection: 'row',
     gap: SPACING.md,
     flexWrap: 'wrap',
   },
-  fontOption: {
-    flex: 1,
-    minWidth: '48%',
-    backgroundColor: COLORS.white,
-    paddingVertical: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  fontOptionText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.text,
-  },
-  socialInputGroup: {
-    gap: SPACING.md,
-  },
-  socialInputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    borderRadius: BORDER_RADIUS.lg,
+  placeholderText: {
     paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    backgroundColor: COLORS.surface,
+    borderRadius: BORDER_RADIUS.lg,
     borderWidth: 1,
     borderColor: COLORS.border,
-  },
-  socialIcon: {
-    marginRight: SPACING.md,
-  },
-  socialLabel: {
-    ...TYPOGRAPHY.h3,
-    color: COLORS.purple,
-    marginRight: SPACING.md,
-  },
-  socialInput: {
-    flex: 1,
-    paddingVertical: SPACING.md,
-    ...TYPOGRAPHY.body,
+    ...TYPOGRAPHY.bodyMedium,
     color: COLORS.text,
   },
   actionContainer: {
@@ -366,7 +294,7 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.lg,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
   },
@@ -377,21 +305,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primaryButton: {
-    backgroundColor: COLORS.purple,
+    backgroundColor: COLORS.primary,
   },
   secondaryButton: {
-    backgroundColor: COLORS.beige,
+    backgroundColor: COLORS.background,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
   primaryButtonText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.white,
-    fontWeight: '600',
+    ...TYPOGRAPHY.labelLarge,
+    color: COLORS.background,
+    fontWeight: '600' as const,
   },
   secondaryButtonText: {
-    ...TYPOGRAPHY.body,
-    color: COLORS.purple,
-    fontWeight: '600',
+    ...TYPOGRAPHY.labelLarge,
+    color: COLORS.primary,
+    fontWeight: '600' as const,
   },
 });
+
+export default BrandKitScreen;
+

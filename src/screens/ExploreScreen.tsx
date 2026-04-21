@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { COLORS, SPACING, BORDER_RADIUS } from '../constants/theme';
+import { colors as COLORS, spacing as SPACING, radii as BORDER_RADIUS } from '../constants/theme';
 import { templates } from '../constants/mockData';
 import TemplateCard from '../components/TemplateCard';
 import SearchBar from '../components/SearchBar';

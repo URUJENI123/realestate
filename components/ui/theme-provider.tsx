@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { View, useColorScheme as useSystemColorScheme } from 'react-native'
-import { ThemeProvider as NextThemesProvider } from 'next-themes'
+import { View, useColorScheme } from 'react-native'
+import { COLORS } from '@/src/constants/theme'
 
 export interface ThemeProviderProps {
   children: React.ReactNode
@@ -13,23 +13,13 @@ export function ThemeProvider({
   defaultTheme = 'light',
   enableSystem = true,
 }: ThemeProviderProps) {
-  const systemTheme = useSystemColorScheme()
+  const systemTheme = useColorScheme()
+  const theme = enableSystem ? systemTheme : defaultTheme
   
   return (
-    <NextThemesProvider 
-      attribute="class" 
-      defaultTheme={defaultTheme} 
-      enableSystem={enableSystem}
-      themes={['light', 'dark']}
-      value={{
-        light: 'light',
-        dark: 'dark',
-      }}
-    >
-      <View style={{flex: 1}} className="dark:bg-background">
-        {children}
-      </View>
-    </NextThemesProvider>
+    <View style={{flex: 1, backgroundColor: theme === 'dark' ? COLORS.dark.background : COLORS.background}}>
+      {children}
+    </View>
   )
 }
 

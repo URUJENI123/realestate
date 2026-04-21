@@ -13,7 +13,7 @@ import CreatedScreen from '../screens/CreatedScreen';
 import ProjectWizardScreen from '../screens/ProjectWizardScreen';
 import SlideEditorScreen from '../screens/SlideEditorScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import { COLORS } from '../constants/theme';
+import { colors as COLORS } from '../constants/theme';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();

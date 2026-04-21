@@ -8,10 +8,10 @@ import {
   Dimensions,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { COLORS, SPACING, BORDER_RADIUS } from '../constants/theme';
+import { colors as COLORS, spacing as SPACING, radii as BORDER_RADIUS, shadows } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
-const cardWidth = (width - SPACING * 3) / 2;
+const cardWidth = (width - SPACING.lg * 1.5) / 2;
 
 interface TemplateCardProps {
   id: string;
@@ -43,7 +43,6 @@ export default function TemplateCard({
           <Image
             source={{ uri: image }}
             style={styles.image}
-            defaultSource={require('../assets/placeholder.png')}
           />
         ) : (
           <View style={styles.imagePlaceholder}>
@@ -60,7 +59,7 @@ export default function TemplateCard({
           <MaterialIcons
             name={isFavorite ? 'favorite' : 'favorite-outline'}
             size={20}
-            color={isFavorite ? COLORS.purple : COLORS.white}
+            color={isFavorite ? COLORS.primary : 'white'}
           />
         </TouchableOpacity>
       </View>
@@ -77,19 +76,19 @@ export default function TemplateCard({
 const styles = StyleSheet.create({
   container: {
     width: cardWidth,
-    marginBottom: SPACING,
-    borderRadius: BORDER_RADIUS,
-    backgroundColor: COLORS.white,
+    marginBottom: SPACING.md,
+    borderRadius: BORDER_RADIUS.lg,
+    backgroundColor: COLORS.surface,
     overflow: 'hidden',
-    elevation: 2,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 1.41,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 4,
   },
   imageContainer: {
     width: '100%',
-    height: cardWidth,
+    height: cardWidth * 0.8,
     position: 'relative',
   },
   image: {
@@ -99,23 +98,23 @@ const styles = StyleSheet.create({
   imagePlaceholder: {
     width: '100%',
     height: '100%',
-    backgroundColor: COLORS.lightGray,
+    backgroundColor: COLORS.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
   favoriteButton: {
     position: 'absolute',
-    top: SPACING,
-    right: SPACING,
+    top: SPACING.md,
+    right: SPACING.md,
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   content: {
-    padding: SPACING,
+    padding: SPACING.md,
   },
   title: {
     fontSize: 14,
@@ -125,6 +124,7 @@ const styles = StyleSheet.create({
   },
   category: {
     fontSize: 12,
-    color: COLORS.textLight,
+    color: COLORS.textSecondary,
   },
 });
+

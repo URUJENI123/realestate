@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 export const colors = {
   primary: '#8B5A8E',
   secondary: '#D8BFD8',
+  lightGray: '#F5F5F5',
   accent: '#F5F5F5',
   background: '#FAFAFA',
   surface: '#FFFFFF',
@@ -21,6 +22,9 @@ export const colors = {
   },
 } as const;
 
+export const COLORS = colors;
+
+
 export const spacing = {
   xs: 4,
   sm: 8,
@@ -30,6 +34,9 @@ export const spacing = {
   '2xl': 48,
 } as const;
 
+export const SPACING = spacing;
+
+
 export const radii = {
   sm: 4,
   md: 8,
@@ -38,6 +45,9 @@ export const radii = {
   '2xl': 24,
   full: 9999,
 } as const;
+
+export const BORDER_RADIUS = radii;
+
 
 export const shadows = {
   sm: {
@@ -147,6 +157,9 @@ export const typography = StyleSheet.create({
     lineHeight: 14,
   },
 });
+
+export const TYPOGRAPHY = typography;
+
 
 export default {
   colors,
